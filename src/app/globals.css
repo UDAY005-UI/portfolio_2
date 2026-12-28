@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #000000;
+  --muted: #666666;
+  --line: #e0e0e0;
+  --edge: #a3a3a3;
+}
+
+:root[data-theme="dark"] {
+  --background: #000000;
+  --foreground: #ffffff;
+  --muted: #8f8f8f;
+  --line: #262626;
+  --edge: #525252;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+}
+
+html,
+body {
+  background: var(--background);
+  color: var(--foreground);
+  overscroll-behavior: none;
+}
+
+* {
+  scrollbar-width: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
+}
+
+.details-in > * {
+  animation: details-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.details-out {
+  pointer-events: none;
+}
+
+.details-out > * {
+  animation: details-out 0.4s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.details-in > :nth-child(2) { animation-delay: 0.08s; }
+.details-in > :nth-child(3) { animation-delay: 0.16s; }
+.details-in > :nth-child(4) { animation-delay: 0.24s; }
+.details-in > :nth-child(5) { animation-delay: 0.32s; }
+.details-in > :nth-child(6) { animation-delay: 0.4s; }
+
+.details-out > :nth-child(2) { animation-delay: 0.03s; }
+.details-out > :nth-child(3) { animation-delay: 0.06s; }
+.details-out > :nth-child(4) { animation-delay: 0.09s; }
+.details-out > :nth-child(5) { animation-delay: 0.12s; }
+.details-out > :nth-child(6) { animation-delay: 0.15s; }
+
+@keyframes details-in {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+    translate: 0 18px;
+  }
+}
+
+@keyframes details-out {
+  to {
+    opacity: 0;
+    filter: blur(8px);
+    translate: 0 -12px;
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .details-in > *,
+  .details-out > * {
+    animation-duration: 1ms;
+    animation-delay: 0s;
+  }
+}
