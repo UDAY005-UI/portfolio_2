@@ -60,7 +60,7 @@ export const items: Item[] = [
         subtitle: "E-commerce for a women's fashion brand",
         description:
             "A full-stack online store built to handle the parts of commerce that cost a business money when they fail: stock, payments and orders. Stock is reserved atomically during checkout using Redis Lua scripts to guard against overselling. Idempotent checkout prevents duplicate orders, while Razorpay webhooks and scheduled reconciliation recover payments that might otherwise be missed. An outbox pattern and background queues handle follow-up work reliably, alongside GST invoicing, refunds, shipment tracking, admin tools and audit logs. Built as a TypeScript monorepo with Next.js, NestJS, Prisma and Clerk.",
-        media: "https://res.cloudinary.com/dthpzuhja/image/upload/v1798473799/Untitled_Design_22_qwcwrw.png",
+        media: "https://res.cloudinary.com/dthpzuhja/video/upload/v1798549363/Kirthya_showcase_xwljvm.mp4",
         slot: { surface: "floor", col: 2, row: 12 },
         tags: ["Next.js", "NestJS", "TypeScript", "Prisma", "Redis", "BullMQ", "Razorpay", "Turborepo"],
         link: { label: "Visit live site", href: "https://kirthya.vercel.app/" },
@@ -92,7 +92,7 @@ export const items: Item[] = [
         subtitle: "Creative studio website",
         description:
             "The website for Antariksha Creative Studio, where I handle web development. It presents our photography, videography, web and branding services, showcases client work on dedicated brand pages, introduces the team and lets visitors get in touch. Built with Next.js, TypeScript and Tailwind CSS, with GSAP, Framer Motion and smooth scrolling for an experience that reflects a creative brand.",
-        media: "https://res.cloudinary.com/dthpzuhja/image/upload/v1798473620/Untitled_Design_21_sobzdt.png",
+        media: "https://res.cloudinary.com/dthpzuhja/video/upload/v1798556874/WhatsApp_Video_2026-12-29_at_20.35.33_zrqhcp.mp4",
         slot: { surface: "floor", col: 1, row: 18 },
         tags: ["Next.js", "TypeScript", "Tailwind CSS", "GSAP", "Framer Motion", "EmailJS"],
         link: { label: "Visit live site", href: "https://www.antariksha.online/" },
