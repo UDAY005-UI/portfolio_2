@@ -36,7 +36,7 @@ export default function ProjectTitle() {
 
   return (
     <div
-      className={`pointer-events-none absolute inset-x-8 bottom-6 z-10 transition-[opacity,visibility] duration-300 md:inset-x-24 ${
+      className={`pointer-events-none absolute inset-x-8 bottom-6 z-10 font-montserrat transition-[opacity,visibility] duration-300 md:inset-x-24 ${
         hidden ? "invisible opacity-0" : "visible opacity-100"
       }`}
     >
@@ -53,17 +53,17 @@ export default function ProjectTitle() {
             className={`block w-fit max-w-full py-2 text-left ${hidden ? "pointer-events-none" : "pointer-events-auto"}`}
           >
             <span className="block overflow-hidden pb-1">
-              <motion.span variants={variants} className="block text-3xl font-semibold tracking-tight">
+              <motion.span variants={variants} className="block text-3xl font-bold tracking-wide">
                 {item.title}
               </motion.span>
             </span>
             <span className="block overflow-hidden">
-              <motion.span variants={variants} className="block text-sm text-muted">
+              <motion.span variants={variants} className="block text-sm font-normal text-muted">
                 {item.subtitle}
               </motion.span>
             </span>
             <span className="block overflow-hidden md:hidden">
-              <motion.span variants={variants} className="mt-2 block text-sm underline underline-offset-4">
+              <motion.span variants={variants} className="mt-2 block text-sm font-normal underline underline-offset-4">
                 Tap to view
               </motion.span>
             </span>

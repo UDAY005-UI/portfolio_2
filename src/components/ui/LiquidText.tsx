@@ -156,7 +156,8 @@ export default function LiquidText({ words, active, palette }: Props) {
 
     const observer = new ResizeObserver(resize);
     observer.observe(root.parentElement);
-    document.fonts.ready.then(resize);
+    const { fontFamily } = getComputedStyle(root);
+    document.fonts.load(`100px ${fontFamily}`).finally(resize);
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (active && !reduced) frame = requestAnimationFrame(loop);
@@ -175,7 +176,7 @@ export default function LiquidText({ words, active, palette }: Props) {
   return (
     <h2
       ref={wrapper}
-      className="relative flex w-full flex-col items-center whitespace-nowrap py-[0.15em] text-[2rem] font-black leading-[1.05] tracking-tighter md:-mt-[0.18em] md:flex-row md:items-start md:justify-center md:gap-x-[0.25em] md:leading-[1.15]"
+      className="relative flex w-full flex-col items-center whitespace-nowrap py-[0.15em] font-asset text-[2rem] font-normal leading-[1.05] tracking-tighter md:-mt-[0.18em] md:flex-row md:items-start md:justify-center md:gap-x-[0.25em] md:leading-[1.15]"
     >
       {words.map((word) => (
         <span key={word} data-word className="inline-block shrink-0 text-transparent">

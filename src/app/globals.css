@@ -21,6 +21,8 @@
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-line: var(--line);
+  --font-asset: var(--font-asset-file);
+  --font-montserrat: var(--font-montserrat-file);
 }
 
 html,

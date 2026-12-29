@@ -1,6 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import Image from "next/image";
 import { useGallery } from "@/store/useGallery";
 
 export default function Navbar() {
@@ -9,9 +10,18 @@ export default function Navbar() {
   const reduceMotion = useReducedMotion();
 
   return (
-    <header className="flex h-20 shrink-0 items-center justify-between border-b border-line bg-background px-8 md:px-24">
-      <span className="text-lg tracking-tight">
-        Uday Shankar Senapati
+    <header className="grid h-20 shrink-0 grid-cols-[2.5rem_minmax(0,1fr)_2.5rem] items-center gap-3 border-b border-line bg-background px-5 md:px-24">
+      <Image
+        src="/icon.png"
+        alt="Logo"
+        width={28}
+        height={28}
+        priority
+        className={`h-7 w-7 justify-self-center object-contain ${theme === "dark" ? "invert" : ""}`}
+      />
+
+      <span className="scale-y-[1.35] text-center font-asset text-[clamp(0.5625rem,1.8vw,1.125rem)] leading-relaxed">
+        Welcome
       </span>
 
       <button
@@ -32,25 +42,10 @@ export default function Navbar() {
             strokeWidth="1.6"
             strokeLinecap="round"
             strokeLinejoin="round"
-            initial={
-              reduceMotion
-                ? false
-                : { opacity: 0, rotate: -45, scale: 0.65 }
-            }
-            animate={{
-              opacity: 1,
-              rotate: 0,
-              scale: 1,
-            }}
-            exit={
-              reduceMotion
-                ? undefined
-                : { opacity: 0, rotate: 45, scale: 0.65 }
-            }
-            transition={{
-              duration: 0.3,
-              ease: [0.22, 1, 0.36, 1],
-            }}
+            initial={reduceMotion ? false : { opacity: 0, rotate: -45, scale: 0.65 }}
+            animate={{ opacity: 1, rotate: 0, scale: 1 }}
+            exit={reduceMotion ? undefined : { opacity: 0, rotate: 45, scale: 0.65 }}
+            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
           >
             {theme === "light" ? (
               <>

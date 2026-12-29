@@ -18,17 +18,19 @@ export default function Footer() {
 
   return (
     <footer
-      className={`absolute inset-0 z-[5] flex flex-col overflow-y-auto bg-foreground px-8 pb-16 pt-16 text-background md:px-24 md:pb-24 md:pt-24 ${
+      className={`absolute inset-0 z-[5] flex flex-col overflow-y-auto bg-foreground px-8 pb-16 pt-16 font-montserrat text-background md:px-24 md:pb-24 md:pt-24 ${
         ended ? "visible" : "invisible"
       }`}
       style={{ clipPath: "circle(calc(var(--reveal, 0) * 75%) at 50% 50%)" }}
     >
       <div className="flex flex-1 flex-col items-center justify-center md:-translate-y-12">
-        <span className="mb-4 text-center text-xs font-medium uppercase tracking-[0.3em] text-background/50 md:mb-0 md:text-sm">
+        <span className="mb-4 text-center text-xs font-medium uppercase tracking-[0.3em] text-background/50 md:mb-1 md:text-sm">
           Have a project in mind?
         </span>
 
-        <LiquidText words={WORDS} active={ended} palette={theme === "dark" ? "onLight" : "onDark"} />
+        <div className="w-full md:origin-[50%_20%] md:scale-y-[1.35]">
+          <LiquidText words={WORDS} active={ended} palette={theme === "dark" ? "onLight" : "onDark"} />
+        </div>
       </div>
 
       <nav className="grid grid-cols-[1.4fr_1fr] gap-x-3 gap-y-5 text-xs text-background/70 md:flex md:flex-wrap md:items-center md:justify-between md:gap-x-8 md:gap-y-3 md:text-base">
