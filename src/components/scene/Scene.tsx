@@ -27,7 +27,9 @@ function getDepth(scroll: number) {
 function Rig({ depth }: { depth: RefObject<number> }) {
   const progress = useRef(0);
 
-  useFrame(({ camera }, delta) => {
+  useFrame(({ camera, size }, delta) => {
+    fx.width = MathUtils.clamp((size.width / size.height) * 0.95, 0.55, 1);
+
     const scroll = window.scrollY;
     const goal = MathUtils.clamp((scroll - BLEND_START) / (FINALE_PX + BLEND_PX), 0, 1);
     progress.current = MathUtils.damp(progress.current, goal, FINALE_SMOOTHING, Math.min(delta, 0.05));

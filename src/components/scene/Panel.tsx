@@ -12,10 +12,11 @@ import {
   type Texture,
 } from "three";
 import type { Item } from "@/data/projects";
-import { bend, slotPoint, type Surface, type Vec3 } from "@/lib/grid";
+import { bend, cellScale, slotPoint, slotSpan, type Surface, type Vec3 } from "@/lib/grid";
 import { useGallery } from "@/store/useGallery";
 
 const VIDEO = /\.(mp4|webm|ogg|mov)(\?.*)?$/i;
+const PDF = /\.pdf$/i;
 const OPEN_DURATION = 1.1;
 const CLOSE_DURATION = 0.85;
 const LAG = 0.18;
@@ -52,17 +53,16 @@ function glide(from: Vec3, to: Vec3, normal: Vec3, a: number, b: number, d: numb
   ];
 }
 
-function cover(texture: Texture, width: number, height: number) {
-  const aspect = width / height;
-  texture.repeat.set(Math.min(1, 1 / aspect), Math.min(1, aspect));
-  texture.offset.set((1 - texture.repeat.x) / 2, (1 - texture.repeat.y) / 2);
+function toImage(url: string) {
+  if (!PDF.test(url)) return url;
+  return url.replace("/upload/", "/upload/c_limit,w_1400/").replace(PDF, ".jpg");
 }
 
-function loadMedia(url: string) {
+function loadMedia(url: string, onAspect: (aspect: number) => void) {
   if (!VIDEO.test(url)) {
-    const texture = new TextureLoader().load(url, (loaded) => {
+    const texture = new TextureLoader().load(toImage(url), (loaded) => {
       const { width, height } = loaded.image as HTMLImageElement;
-      cover(loaded, width, height);
+      onAspect(width / height);
     });
     texture.colorSpace = SRGBColorSpace;
     return { texture, dispose: () => texture.dispose() };
@@ -76,7 +76,7 @@ function loadMedia(url: string) {
 
   const texture = new VideoTexture(video);
   texture.colorSpace = SRGBColorSpace;
-  video.onloadedmetadata = () => cover(texture, video.videoWidth, video.videoHeight);
+  video.onloadedmetadata = () => onAspect(video.videoWidth / video.videoHeight);
   video.src = url;
   video.play().catch(() => {});
 
@@ -94,20 +94,25 @@ function loadMedia(url: string) {
 
 export default function Panel({ item, depth }: { item: Item; depth: RefObject<number> }) {
   const mesh = useRef<Mesh>(null);
+  const backing = useRef<Mesh>(null);
   const progress = useRef(0);
+  const aspect = useRef(1);
   const geometry = useMemo(() => new PlaneGeometry(1, 1, 32, 32), []);
   const [texture, setTexture] = useState<Texture | null>(null);
+  const theme = useGallery((s) => s.theme);
 
   useEffect(() => () => geometry.dispose(), [geometry]);
 
   useEffect(() => {
-    const media = loadMedia(item.media);
+    const media = loadMedia(item.media, (value) => {
+      aspect.current = value;
+    });
     setTexture(media.texture);
     return media.dispose;
   }, [item.media]);
 
   useFrame(({ camera, size }, delta) => {
-    if (!("fov" in camera) || !mesh.current) return;
+    if (!("fov" in camera) || !mesh.current || !backing.current) return;
 
     const { selectedId, openedId } = useGallery.getState();
     const selected = selectedId === item.id;
@@ -115,9 +120,12 @@ export default function Panel({ item, depth }: { item: Item; depth: RefObject<nu
     progress.current = MathUtils.clamp(progress.current + (selected ? step : -step), 0, 1);
     const p = progress.current;
 
-    mesh.current.renderOrder = p > 0 ? 11 : 0;
-    mesh.current.layers.set(p > 0 ? 1 : 0);
-    (mesh.current.material as MeshBasicMaterial).depthTest = p === 0;
+    mesh.current.renderOrder = p > 0 ? 12 : 0;
+    backing.current.renderOrder = p > 0 ? 11 : -1;
+    for (const target of [mesh.current, backing.current]) {
+      target.layers.set(p > 0 ? 1 : 0);
+      (target.material as MeshBasicMaterial).depthTest = p === 0;
+    }
 
     if (selected && p === 1 && openedId !== item.id) {
       useGallery.setState({ openedId: item.id });
@@ -127,14 +135,34 @@ export default function Panel({ item, depth }: { item: Item; depth: RefObject<nu
     const viewH = 2 * distance * Math.tan(MathUtils.degToRad(camera.fov / 2));
     const unit = viewH / size.height;
     const stacked = window.innerWidth < BREAKPOINT;
-    const pixels = stacked
-      ? Math.min(size.height * 0.4, size.width * 0.8)
-      : Math.min(size.height * 0.65, size.width * 0.45, size.width - TEXT_WIDTH - GAP - MARGIN);
-    const side = pixels * unit;
+    const maxWidth = stacked
+      ? size.width * 0.84
+      : Math.min(size.width * 0.45, size.width - TEXT_WIDTH - GAP - MARGIN);
+    const maxHeight = size.height * (stacked ? 0.4 : 0.65);
+    const pixels = Math.min(maxWidth, maxHeight * aspect.current);
+    const width = pixels * unit;
+    const height = width / aspect.current;
     const gx = stacked ? 0 : (-(GAP + TEXT_WIDTH) / 2) * unit;
-    const gy = stacked ? viewH * 0.2 : 0;
+    const gy = stacked ? height / 2 : 0;
+
+    if (selected) {
+      document.documentElement.style.setProperty("--media-w", `${pixels}px`);
+    }
+
+    const span = slotSpan(item.slot, aspect.current);
+    const slotAspect = (span[0] * cellScale(item.slot.surface)) / span[1];
+    const map = (mesh.current.material as MeshBasicMaterial).map;
+    if (map) {
+      const t = ease(p);
+      map.repeat.set(
+        MathUtils.lerp(Math.min(1, slotAspect / aspect.current), 1, t),
+        MathUtils.lerp(Math.min(1, aspect.current / slotAspect), 1, t),
+      );
+      map.offset.set((1 - map.repeat.x) / 2, (1 - map.repeat.y) / 2);
+    }
+
     const normal = NORMALS[item.slot.surface];
-    const center = bend(...slotPoint(item.slot, 0.5, 0.5, depth.current), depth.current);
+    const center = bend(...slotPoint(item.slot, 0.5, 0.5, depth.current, span), depth.current);
     const movesRight = gx > center[0];
     const movesUp = gy > center[1];
 
@@ -142,8 +170,8 @@ export default function Panel({ item, depth }: { item: Item; depth: RefObject<nu
     for (let i = 0; i < position.count; i++) {
       const a = uv.getX(i);
       const b = uv.getY(i);
-      const from = bend(...slotPoint(item.slot, a, b, depth.current), depth.current);
-      const to: Vec3 = [gx + (a - 0.5) * side, gy + (b - 0.5) * side, -distance];
+      const from = bend(...slotPoint(item.slot, a, b, depth.current, span), depth.current);
+      const to: Vec3 = [gx + (a - 0.5) * width, gy + (b - 0.5) * height, -distance];
       const d = ((movesRight ? 1 - a : a) + (movesUp ? 1 - b : b)) / 2;
       position.setXYZ(i, ...glide(from, to, normal, a, b, d, p));
     }
@@ -158,21 +186,31 @@ export default function Panel({ item, depth }: { item: Item; depth: RefObject<nu
   };
 
   return (
-    <mesh
-      ref={mesh}
-      geometry={geometry}
-      frustumCulled={false}
-      onClick={onClick}
-      onPointerOver={() => (document.body.style.cursor = "pointer")}
-      onPointerOut={() => (document.body.style.cursor = "auto")}
-    >
-      <meshBasicMaterial
-        key={texture?.uuid}
-        map={texture}
-        color={texture ? "#ffffff" : "#111111"}
-        side={DoubleSide}
-        transparent
-      />
-    </mesh>
+    <>
+      <mesh ref={backing} geometry={geometry} frustumCulled={false} raycast={() => null}>
+        <meshBasicMaterial
+          color={theme === "dark" ? "#111111" : "#eeeeee"}
+          side={DoubleSide}
+          transparent
+          depthWrite={false}
+        />
+      </mesh>
+      <mesh
+        ref={mesh}
+        geometry={geometry}
+        frustumCulled={false}
+        onClick={onClick}
+        onPointerOver={() => (document.body.style.cursor = "pointer")}
+        onPointerOut={() => (document.body.style.cursor = "auto")}
+      >
+        <meshBasicMaterial
+          key={texture?.uuid}
+          map={texture}
+          color={texture ? "#ffffff" : "#111111"}
+          side={DoubleSide}
+          transparent
+        />
+      </mesh>
+    </>
   );
 }

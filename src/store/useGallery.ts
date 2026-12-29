@@ -1,3 +1,4 @@
+import { flushSync } from "react-dom";
 import { create } from "zustand";
 
 type Theme = "dark" | "light";
@@ -22,8 +23,18 @@ export const useGallery = create<GalleryState>((set, get) => ({
   ended: false,
   toggleTheme: () => {
     const theme = get().theme === "dark" ? "light" : "dark";
-    document.documentElement.dataset.theme = theme;
-    set({ theme });
+    const apply = () => {
+      document.documentElement.dataset.theme = theme;
+      set({ theme });
+    };
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (reduced || !document.startViewTransition) {
+      apply();
+      return;
+    }
+
+    document.startViewTransition(() => flushSync(apply));
   },
   select: (selectedId) => set({ selectedId, openedId: null }),
 }));

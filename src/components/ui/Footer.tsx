@@ -1,7 +1,9 @@
-
 "use client";
 
 import { useGallery } from "@/store/useGallery";
+import LiquidText from "./LiquidText";
+
+const WORDS = ["Let’s", "work", "together"];
 
 const links = [
   { label: "udaysenapati6878@gmail.com", href: "mailto:udaysenapati6878@gmail.com" },
@@ -12,32 +14,31 @@ const links = [
 
 export default function Footer() {
   const ended = useGallery((s) => s.ended);
+  const theme = useGallery((s) => s.theme);
 
   return (
     <footer
-      className={`absolute inset-0 z-[5] flex flex-col overflow-y-auto bg-foreground px-8 pb-24 pt-24 text-background md:px-24 ${
+      className={`absolute inset-0 z-[5] flex flex-col overflow-y-auto bg-foreground px-8 pb-16 pt-16 text-background md:px-24 md:pb-24 md:pt-24 ${
         ended ? "visible" : "invisible"
       }`}
       style={{ clipPath: "circle(calc(var(--reveal, 0) * 75%) at 50% 50%)" }}
     >
-      <div className="flex flex-1 -translate-y-12 flex-col items-center justify-center">
-        <span className="mb-6 text-xs font-medium uppercase tracking-[0.3em] text-background/50 md:text-sm">
+      <div className="flex flex-1 flex-col items-center justify-center md:-translate-y-12">
+        <span className="mb-4 text-center text-xs font-medium uppercase tracking-[0.3em] text-background/50 md:mb-0 md:text-sm">
           Have a project in mind?
         </span>
 
-        <h2 className="text-center text-6xl font-semibold tracking-tight md:text-9xl">
-          Let’s work together
-        </h2>
+        <LiquidText words={WORDS} active={ended} palette={theme === "dark" ? "onLight" : "onDark"} />
       </div>
 
-      <nav className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 text-background/70">
+      <nav className="grid grid-cols-[1.4fr_1fr] gap-x-3 gap-y-5 text-xs text-background/70 md:flex md:flex-wrap md:items-center md:justify-between md:gap-x-8 md:gap-y-3 md:text-base">
         {links.map((link) => (
           <a
             key={link.label}
             href={link.href}
             target={link.href.startsWith("http") ? "_blank" : undefined}
             rel="noreferrer"
-            className="break-all transition-colors hover:text-background"
+            className="min-w-0 break-all py-1 transition-colors even:justify-self-end hover:text-background"
           >
             {link.label}
           </a>

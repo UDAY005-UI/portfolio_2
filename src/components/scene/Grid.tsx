@@ -6,7 +6,7 @@ import Glow from "./Glow";
 
 export type GridColors = { background: string; line: string; edge: string };
 
-const SEGMENTS = 26;
+const SEGMENTS = Math.ceil(52 / CELL);
 
 function buildGrid(depth: number) {
   const lines: number[] = [];

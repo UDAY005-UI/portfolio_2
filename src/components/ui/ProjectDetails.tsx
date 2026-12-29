@@ -18,17 +18,19 @@ export default function ProjectDetails() {
     <aside
       key={item.id}
       aria-hidden={!openedId}
-      className={`${openedId ? "details-in" : "details-out"} absolute inset-x-5 bottom-6 z-10 max-h-[40dvh] overflow-y-auto md:right-auto md:bottom-auto md:left-[calc(50%_+_(min(65dvh_-_2.6rem,45vw,100vw_-_33.5rem)_-_20.5rem)/2)] md:top-1/2 md:max-h-[85%] md:w-96 md:-translate-y-1/2`}
+      className={`${openedId ? "details-in" : "details-out"} absolute inset-x-8 bottom-6 z-10 max-h-[40dvh] overflow-y-auto text-center md:right-auto md:bottom-auto md:left-[calc(50%_+_(var(--media-w,0px)_-_20.5rem)/2)] md:top-1/2 md:max-h-[85%] md:w-96 md:-translate-y-1/2 md:text-left`}
     >
       <h1 className="text-4xl font-semibold tracking-tight">{item.title}</h1>
       <p className="mt-1 text-sm text-muted">{item.subtitle}</p>
-      <p className="mt-4 leading-relaxed">{item.description}</p>
+      <p className="mt-4 text-justify leading-relaxed hyphens-auto [text-align-last:center] md:text-left md:hyphens-manual md:[text-align-last:auto]">
+        {item.description}
+      </p>
       {item.tagGroups && (
         <div className="mt-4 divide-y divide-line">
           {item.tagGroups.map((group) => (
             <section key={group.label} className="py-3">
               <h2 className="mb-2 text-sm text-muted">{group.label}</h2>
-              <ul className="flex flex-wrap gap-2">
+              <ul className="flex flex-wrap justify-center gap-2 md:justify-start">
                 {group.tags.map((tag) => (
                   <li key={tag} className="rounded-full border border-line px-3 py-1 text-sm">
                     {tag}
@@ -40,7 +42,7 @@ export default function ProjectDetails() {
         </div>
       )}
       {item.tags && (
-        <ul className="mt-4 flex flex-wrap gap-2">
+        <ul className="mt-4 flex flex-wrap justify-center gap-2 md:justify-start">
           {item.tags.map((tag) => (
             <li key={tag} className="rounded-full border border-line px-3 py-1 text-sm">
               {tag}
@@ -49,13 +51,13 @@ export default function ProjectDetails() {
         </ul>
       )}
       {item.gallery && item.gallery.length > 0 && (
-        <div className="mt-4 grid grid-cols-2 gap-2">
+        <div className="mt-4 grid grid-cols-2 items-start gap-2">
           {item.gallery.map((src) => (
-            <img key={src} src={src} alt="" className="aspect-square w-full object-cover" />
+            <img key={src} src={src} alt="" className="h-auto w-full" />
           ))}
         </div>
       )}
-      <div className="mt-6 flex flex-wrap gap-3">
+      <div className="mt-6 flex flex-wrap justify-center gap-3 md:justify-start">
         {item.link && (
           <a
             href={item.link.href}

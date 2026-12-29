@@ -1,7 +1,16 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
-export const metadata: Metadata = { title: "Gallery" };
+const ICON = "https://your-public-url.com/icon.png";
+
+export const metadata: Metadata = {
+  title: "Portfolio",
+  icons: {
+    icon: ICON,
+    shortcut: ICON,
+    apple: ICON,
+  },
+};
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

@@ -21,7 +21,7 @@ export const items: Item[] = [
         subtitle: "Uday Shankar Senapati",
         description:
             "An aspiring Full-Stack AI Developer exploring the intersection of web engineering and artificial intelligence. Currently developing the e-commerce website for Kirthya, a women's fashion brand, and working on an embedded Active Noise Cancellation (ANC) system for real-time noise reduction. For my final-year group project, I am developing an attack path prediction model as part of a Cyber Threat Intelligence platform. I've also designed and developed the Antariksha website for our social media marketing team, which provides web development, digital marketing, and creative services.",
-        media: "https://res.cloudinary.com/dthpzuhja/image/upload/v1798474960/WhatsApp_Image_2026-12-28_at_21.44.01_wrsogd.jpg",
+        media: "https://res.cloudinary.com/dthpzuhja/video/upload/v1798540648/Uday_about_me_lmcf7e.mp4",
         slot: { surface: "right", col: 1, row: 6 },
         gallery: [],
     },
@@ -104,7 +104,7 @@ export const items: Item[] = [
         subtitle: "Experience and education",
         description:
             "Third-year engineering student and full-stack TypeScript developer with a backend focus. As a software engineering intern, I built a finance dashboard using NestJS and Prisma with JWT and OAuth authentication in a monorepo. I also handle web development at Antariksha Creative Studio. Current CGPA: 7.78.",
-        media: "https://res.cloudinary.com/dthpzuhja/image/upload/v1798473668/resume_2_w78xq3.pdf",
+        media: "https://res.cloudinary.com/dthpzuhja/video/upload/v1798540642/Uday_resume_video_square_l5c2tc.mp4",
         slot: { surface: "left", col: 1, row: 20 },
         tags: ["Full-Stack", "Backend", "TypeScript", "NestJS", "Prisma"],
         link: { label: "Open resume", href: "https://res.cloudinary.com/dthpzuhja/image/upload/v1798473668/resume_2_w78xq3.pdf" },
